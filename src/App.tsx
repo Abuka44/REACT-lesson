@@ -8,7 +8,7 @@ const formatPrice = (value: number) =>
 function DeskImage({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 200 140" role="img" aria-hidden="true" className="card__img">
-      <rect width="200" height="140" fill="#f1ede6" />
+      <rect width="200" height="140" className="card__bg" />
       <rect x="20" y="50" width="160" height="12" rx="3" fill={color} />
       <rect x="32" y="62" width="10" height="62" rx="2" fill={color} opacity="0.8" />
       <rect x="158" y="62" width="10" height="62" rx="2" fill={color} opacity="0.8" />
@@ -51,16 +51,40 @@ function ProductCard({ product, onAdd }: { product: Product; onAdd: () => void }
   )
 }
 
+type Theme = 'light' | 'dark'
+
+// Начальную тему выставляет скрипт в index.html (до отрисовки, без мерцания)
+const getInitialTheme = (): Theme =>
+  document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+
 export default function App() {
   const [cart, setCart] = useState<number[]>([])
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    localStorage.setItem('theme', next)
+    setTheme(next)
+  }
 
   return (
     <>
       <header className="header">
         <span className="logo">Desky</span>
-        <span className="cart" aria-live="polite">
-          Корзина: {cart.length}
-        </span>
+        <div className="header__actions">
+          <span className="cart" aria-live="polite">
+            Корзина: {cart.length}
+          </span>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+          >
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+        </div>
       </header>
 
       <main className="main">
