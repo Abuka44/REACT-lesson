@@ -2,7 +2,7 @@
 
 export default defineConfig(() => ({
   worker: {
-    name: "react-app",
+    name: "react-lesson",
     compatibilityDate: "2026-12-09",
     assets: {
       notFoundHandling: "single-page-application",
